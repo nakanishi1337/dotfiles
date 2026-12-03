@@ -13,6 +13,12 @@ fi
 # Install packages
 brew bundle --file="$DIR/Brewfile"
 
+# Auto-upgrade Homebrew packages daily (launchd)
+brew tap homebrew/autoupdate
+if ! brew autoupdate status | grep -q "installed and running"; then
+  brew autoupdate start 86400 --upgrade --cleanup
+fi
+
 # Install Oh My Zsh
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
   git clone --depth=1 \
