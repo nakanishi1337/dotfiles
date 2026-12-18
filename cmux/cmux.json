@@ -15,5 +15,12 @@
   "sidebarAppearance": {
     // Tint the sidebar with the terminal background (#f5f3ee)
     "matchTerminalBackground": true
+  },
+
+  "browser": {
+    // Open terminal links and `open https://...` (gh/gcloud auth etc.)
+    // in the system browser, not the embedded one
+    "openTerminalLinksInCmuxBrowser": false,
+    "interceptTerminalOpenCommandInCmuxBrowser": false
   }
 }
