@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
+  "schemaVersion": 1,
+
+  // JSONC. Keys set here are file-managed; omitted keys fall back to the
+  // value saved in cmux Settings. Full template / docs: `cmux docs settings`.
+  // Apply changes with `cmux reload-config`.
+
+  "app": {
+    // Match the light terminal theme regardless of macOS appearance
+    "appearance": "light",
+    "sendAnonymousTelemetry": false
+  },
+
+  "sidebarAppearance": {
+    // Tint the sidebar with the terminal background (#f5f3ee)
+    "matchTerminalBackground": true
+  }
+}
