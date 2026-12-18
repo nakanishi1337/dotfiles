@@ -1,5 +1,35 @@
-theme = Monokai Classic
 term = ghostty
 macos-option-as-alt = true
-font-family = "HackGen Console NF"
-font-size = 11
+
+# Font
+font-family = "UDEV Gothic NF"
+font-size = 13
+adjust-cell-height = 15%
+font-thicken = true
+# 明るい背景で文字が細く・薄く見えるのを補正
+alpha-blending = linear-corrected
+
+# Colors: VS Code Light 相当
+background = #f5f3ee
+background-opacity = 0.9
+background-blur = 20
+foreground = #333333
+cursor-color = #000000
+selection-background = #add6ff
+selection-foreground = #000000
+palette = 0=#000000
+palette = 1=#cd3131
+palette = 2=#107c10
+palette = 3=#949800
+palette = 4=#0451a5
+palette = 5=#bc05bc
+palette = 6=#0598bc
+palette = 7=#555555
+palette = 8=#666666
+palette = 9=#cd3131
+palette = 10=#14ce14
+palette = 11=#b5ba00
+palette = 12=#0451a5
+palette = 13=#bc05bc
+palette = 14=#0598bc
+palette = 15=#a5a5a5
