@@ -12,6 +12,11 @@ if [[ -n "$SSH_CONNECTION" ]] && { [[ -z "$SSH_AUTH_SOCK" ]] || ! [[ -S "$SSH_AU
   unset fresh_sock
 fi
 
+# Everything below is for interactive shells only. Non-interactive shells
+# (e.g. `ssh host command`, scp) stop here so they still get PATH above
+# but don't run `bind` and friends, which only print warnings there.
+[[ $- == *i* ]] || return
+
 # Prompt: Starship if available, otherwise 2-line style [user@host] path
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init bash)"
@@ -25,7 +30,15 @@ alias vim='nvim'
 alias cat='bat'
 
 # fzf key bindings and fuzzy completion (Ctrl+R, Ctrl+T, Alt+C)
-eval "$(fzf --bash)"
+# `fzf --bash` needs fzf >= 0.48; Ubuntu 24.04's apt fzf (0.44) lacks it,
+# so fall back to the scripts shipped with the Debian/Ubuntu package.
+if fzf --bash >/dev/null 2>&1; then
+  eval "$(fzf --bash)"
+else
+  for f in /usr/share/doc/fzf/examples/key-bindings.bash /usr/share/bash-completion/completions/fzf; do
+    [[ -f "$f" ]] && source "$f"
+  done
+fi
 
 # zoxide: smarter cd (adds `z` command)
 eval "$(zoxide init bash)"
