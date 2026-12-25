@@ -1,0 +1,16 @@
+# 配らないもの（ホームからの相対パス。テンプレートとして読まれる）
+README.md
+.config/nvim/lazy-lock.json
+
+{{ if ne .chezmoi.os "darwin" }}
+# macOS だけで使うもの
+.zshrc
+.config/ghostty
+.config/cmux
+{{ end }}
+
+{{ if ne .chezmoi.os "linux" }}
+# Linux だけで使うもの
+.profile
+.tmux.conf
+{{ end }}

@@ -1,0 +1,36 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# macOS のパッケージ。Brewfile が変わったときに chezmoi apply が実行する
+# Brewfile hash: {{ include (joinPath .chezmoi.workingTree "Brewfile") | sha256sum }}
+set -euo pipefail
+BREWFILE={{ joinPath .chezmoi.workingTree "Brewfile" | quote }}
+
+# Install Homebrew if missing
+if ! command -v brew >/dev/null 2>&1; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Install packages
+brew bundle check --file="$BREWFILE" >/dev/null || brew bundle --file="$BREWFILE"
+
+# Auto-upgrade Homebrew packages daily (launchd)
+brew tap homebrew/autoupdate
+if ! brew autoupdate status | grep -q "installed and running"; then
+  brew autoupdate start 86400 --upgrade --cleanup
+fi
+
+# Install Oh My Zsh
+if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
+  git clone --depth=1 \
+    https://github.com/ohmyzsh/ohmyzsh.git \
+    "$HOME/.oh-my-zsh"
+fi
+
+# Install GitHub Copilot CLI (into ~/.local/bin)
+if ! command -v copilot >/dev/null 2>&1; then
+  export PATH="$HOME/.local/bin:$PATH"
+  curl -fsSL https://gh.io/copilot-install | PREFIX="$HOME/.local" bash
+fi
+
+{{ end -}}

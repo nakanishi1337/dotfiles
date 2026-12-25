@@ -1,15 +1,13 @@
+{{ if eq .chezmoi.os "linux" -}}
 #!/usr/bin/env bash
-# Ubuntu / remote server dotfiles setup
+# Ubuntu（開発用のサーバー・WSL）のパッケージ。このファイルが変わったときに chezmoi apply が実行する
 set -euo pipefail
-
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Use sudo only when not already running as root
 SUDO=""
 if [ "$(id -u)" -ne 0 ]; then
   SUDO="sudo"
 fi
-
 # Install GitHub CLI (gh) from the official apt repository
 if ! command -v gh >/dev/null 2>&1; then
   type -p wget >/dev/null || { $SUDO apt update && $SUDO apt install -y wget; }
@@ -24,18 +22,14 @@ if ! command -v gh >/dev/null 2>&1; then
   $SUDO apt install -y gh
 fi
 
-# Install tmux
-$SUDO apt update
-$SUDO apt install -y \
-  tmux \
-  unzip \
-  ripgrep \
-  fd-find \
-  fzf \
-  xclip \
-  bat \
-  jq \
-  btop
+# apt packages (only when something is missing)
+APT_PKGS=(tmux unzip ripgrep fd-find fzf xclip bat jq btop)
+missing=()
+for p in "${APT_PKGS[@]}"; do dpkg -s "$p" >/dev/null 2>&1 || missing+=("$p"); done
+if [ ${#missing[@]} -gt 0 ]; then
+  $SUDO apt update
+  $SUDO apt install -y "${missing[@]}"
+fi
 
 # Neovim (AstroNvim v6 requires >= 0.10; Ubuntu's apt package is often too old,
 # so install the latest official release binary into ~/.local instead)
@@ -177,12 +171,4 @@ if ! command -v copilot >/dev/null 2>&1; then
   curl -fsSL https://gh.io/copilot-install | PREFIX="$HOME/.local" bash
 fi
 
-# Symlink dotfiles
-ln -sfn "$DIR/.bashrc"    "$HOME/.bashrc"
-ln -sfn "$DIR/.profile"   "$HOME/.profile"
-ln -sfn "$DIR/.gitconfig" "$HOME/.gitconfig"
-ln -sfn "$DIR/.tmux.conf" "$HOME/.tmux.conf"
-mkdir -p "$HOME/.config"
-ln -sfn "$DIR/nvim" "$HOME/.config/nvim"
-
-echo "Done. Run 'gh auth login' to authenticate, then open a new terminal."
+{{ end -}}

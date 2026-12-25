@@ -1,0 +1,5 @@
+# chezmoi の設定（chezmoi init のときにここから ~/.config/chezmoi/chezmoi.toml が作られる）
+# このリポジトリを置いた場所をそのまま使う（~/.local/share/chezmoi には置かない）
+sourceDir = {{ .chezmoi.workingTree | quote }}
+# 普通のファイルはシンボリックリンクで配る。リポジトリのファイルを直せばすぐ効く
+mode = "symlink"

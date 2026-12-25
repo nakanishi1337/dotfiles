@@ -1,2 +1,2 @@
-# lazy.nvim / AstroNvim generated files — not needed in version control
-nvim/lazy-lock.json
+# lazy.nvim が書き出すファイル（~/.config/nvim に直接できる。リポジトリには入れない）
+home/dot_config/nvim/lazy-lock.json

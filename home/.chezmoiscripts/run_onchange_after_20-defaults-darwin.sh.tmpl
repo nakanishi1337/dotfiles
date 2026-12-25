@@ -1,0 +1,16 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# macOS の設定。このファイルが変わったときに chezmoi apply が実行する
+set -euo pipefail
+changed=0
+set_bool() { # domain key
+  if [[ "$(defaults read "$1" "$2" 2>/dev/null)" != "1" ]]; then defaults write "$1" "$2" -bool true; changed=1; fi
+}
+# .DS_Store を作らない
+set_bool com.apple.desktopservices DSDontWriteNetworkStores
+set_bool com.apple.desktopservices DSDontWriteUSBStores
+# Finder で拡張子と隠しファイルを表示する
+set_bool NSGlobalDomain AppleShowAllExtensions
+set_bool com.apple.finder AppleShowAllFiles
+if [[ $changed == 1 ]]; then killall Finder || true; fi
+{{ end -}}
