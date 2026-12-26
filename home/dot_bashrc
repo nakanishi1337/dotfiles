@@ -71,9 +71,6 @@ ll() {
   '
 }
 
-# GitHub Copilot CLI: ask from the shell, e.g. ai how do I undo a commit
-ai() { copilot --silent -p "$*"; }
-
 # History
 HISTSIZE=10000
 HISTCONTROL=ignoreboth

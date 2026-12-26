@@ -107,16 +107,6 @@ if ! command -v zoxide &> /dev/null; then
     curl -sS https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | bash
 fi
 
-# Nerd Font (HackGen: Hack + Japanese Gothic, with Nerd Font icons)
-if [[ ! -f "$HOME/.local/share/fonts/HackGenConsoleNF-Regular.ttf" ]]; then
-    mkdir -p "$HOME/.local/share/fonts"
-    HACKGEN_URL=$(curl -s "https://api.github.com/repos/yuru7/HackGen/releases/latest" | grep -Po '"browser_download_url": "\K[^"]*HackGen_NF[^"]*\.zip')
-    curl -sLo /tmp/HackGenNF.zip "$HACKGEN_URL"
-    unzip -q -o -j /tmp/HackGenNF.zip "*.ttf" -d "$HOME/.local/share/fonts"
-    rm -f /tmp/HackGenNF.zip
-    fc-cache -f "$HOME/.local/share/fonts" >/dev/null 2>&1 || true
-fi
-
 # tree-sitter-cli (not packaged for apt)
 if ! command -v tree-sitter &> /dev/null; then
     curl -sLo tree-sitter.gz "https://github.com/tree-sitter/tree-sitter/releases/latest/download/tree-sitter-linux-x64.gz"
@@ -131,11 +121,6 @@ if ! command -v zellij &> /dev/null; then
     tar xf zellij.tar.gz zellij
     sudo install zellij /usr/local/bin
     rm -f zellij zellij.tar.gz
-fi
-
-# herdr (agent-aware terminal multiplexer)
-if ! command -v herdr &> /dev/null; then
-    curl -fsSL https://herdr.dev/install.sh | sh
 fi
 
 # Node.js / npm (required for Codex CLI)
