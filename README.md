@@ -1,59 +1,47 @@
 # dotfiles
 
-**新しいマシンを、いつもの使い心地にする**ための個人の設定ファイルです。macOS と Ubuntu（WSL を含む）に対応し、[chezmoi](https://www.chezmoi.io/) で管理しています。
+macOS / Ubuntu（WSL を含む）用の dotfiles。[chezmoi](https://www.chezmoi.io/) で管理。
 
-## セットアップ
-
-Ubuntu では、先に `sudo apt update && sudo apt install -y git curl` を実行します。
+## Setup
 
 ```sh
+# Ubuntu: sudo apt update && sudo apt install -y git curl
 git clone https://github.com/nakanishi1337/dotfiles.git ~/mymy/dotfiles
 ~/mymy/dotfiles/install.sh
 ```
 
-必要なツールの導入と、設定ファイルの配置まで行います。
+`install.sh` は chezmoi を導入し、`chezmoi init --apply` でパッケージの導入と設定の配置を行う。
 
-<details>
-<summary>共有のマシンで、最小限のツールだけを入れる場合</summary>
-
-tmux、lazygit、unzip だけを入れます。個人の設定は置きません。
+共有マシン向けの軽量版（tmux、lazygit、unzip のみ。dotfiles は配置しない）:
 
 ```sh
-sudo apt update && sudo apt install -y git
 git clone https://github.com/nakanishi1337/dotfiles.git
 cd dotfiles && ./install-edge.sh
 ```
 
-</details>
+## Contents
 
-## 入っているもの
-
-| 対象 | ファイル（`home/` の中） | macOS | Ubuntu |
+| 対象 | ソース | macOS | Ubuntu |
 |---|---|:-:|:-:|
-| シェル（zsh） | `dot_zshrc` | ○ | |
-| シェル（bash） | `dot_bashrc` | ○ | ○ |
-| ログイン時の設定 | `dot_profile` | | ○ |
-| Git | `dot_gitconfig` | ○ | ○ |
-| Neovim（AstroNvim） | `dot_config/nvim/` | ○ | ○ |
-| tmux | `dot_tmux.conf` | | ○ |
-| Ghostty、cmux | `dot_config/ghostty/`、`dot_config/cmux/` | ○ | |
-| ツールの一覧 | macOS は `Brewfile`、Ubuntu は `.chezmoiscripts/` | ○ | ○ |
+| zsh | `home/dot_zshrc` | ✓ | |
+| bash | `home/dot_bashrc` | ✓ | ✓ |
+| profile | `home/dot_profile` | | ✓ |
+| Git | `home/dot_gitconfig` | ✓ | ✓ |
+| Neovim (AstroNvim) | `home/dot_config/nvim/` | ✓ | ✓ |
+| tmux | `home/dot_tmux.conf` | | ✓ |
+| Ghostty | `home/dot_config/ghostty/` | ✓ | |
+| cmux | `home/dot_config/cmux/` | ✓ | |
+| パッケージ | `Brewfile` | ✓ | |
+| パッケージ | `home/.chezmoiscripts/*-linux.sh.tmpl` | | ✓ |
 
-## ふだんの使い方
+- `mode = "symlink"` のため、`home/` の変更は即時反映される（テンプレートと実行ファイルを除く）。
+- OS ごとの除外は `home/.chezmoiignore`。
+- `.chezmoiscripts/` は内容が変わったときに `chezmoi apply` で再実行される。
 
-```mermaid
-flowchart LR
-    edit["home/ のファイルを直す"] --> link["ホームにすぐ反映<br>（リンクなので）"]
-    edit --> push["コミットして push"]
-    push --> other["ほかのマシンで<br>git pull と chezmoi apply"]
+## Usage
+
+```sh
+chezmoi diff                      # 差分を確認
+chezmoi apply                     # 適用
+chezmoi add ~/.config/foo/bar     # 管理対象に追加
 ```
-
-| やりたいこと | 方法 |
-|---|---|
-| 設定を直す | `home/` のファイルを直す |
-| 違いを確かめる | `chezmoi diff` |
-| 配り直す、ツールを入れる | `chezmoi apply` |
-| 新しいファイルを加える | `chezmoi add ~/.config/foo/bar` |
-| 片方の OS だけに配る | `home/.chezmoiignore` に書く |
-
-このリポジトリは公開しています。秘密の値や、特定のサーバーの情報は入れません。
