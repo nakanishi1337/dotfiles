@@ -24,10 +24,10 @@ git clone https://github.com/nakanishi1337/dotfiles.git ~/mymy/dotfiles
 
 | 対象 | ソース | macOS | Ubuntu | Ubuntu（軽量版） |
 |---|---|:-:|:-:|:-:|
-| zsh | `home/dot_zshrc` | ✓ | | |
+| zsh | `home/dot_zshrc`、`home/dot_zprofile` | ✓ | | |
 | bash | `home/dot_bashrc` | ✓ | ✓ | ✓ |
 | profile | `home/dot_profile` | | ✓ | ✓ |
-| Git | `home/dot_gitconfig` | ✓ | ✓ | ✓ |
+| Git | `home/dot_gitconfig`、`home/dot_config/git/` | ✓ | ✓ | ✓ |
 | Neovim (AstroNvim) | `home/dot_config/nvim/` | ✓ | ✓ | |
 | tmux | `home/dot_tmux.conf` | | ✓ | ✓ |
 | Ghostty | `home/dot_config/ghostty/` | ✓ | | |

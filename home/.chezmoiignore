@@ -5,6 +5,7 @@ README.md
 {{ if ne .chezmoi.os "darwin" }}
 # macOS だけで使うもの
 .zshrc
+.zprofile
 .config/ghostty
 .config/cmux
 {{ end }}

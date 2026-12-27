@@ -1,0 +1,3 @@
+# すべてのリポジトリで無視するもの
+.DS_Store
+**/.claude/settings.local.json

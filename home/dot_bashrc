@@ -24,6 +24,9 @@ else
   PS1='\[\e[32m\][\u@\h] \[\e[34m\]\w\[\e[m\]\n\$ '
 fi
 
+# Editor (git commit messages, etc.)
+command -v nvim >/dev/null 2>&1 && export EDITOR='nvim'
+
 # Aliases (only for tools that are installed; the edge setup has only bat)
 command -v eza >/dev/null 2>&1 && alias ls='eza'
 command -v nvim >/dev/null 2>&1 && alias vim='nvim'

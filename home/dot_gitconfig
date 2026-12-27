@@ -4,6 +4,17 @@
 [core]
     # delta がないマシン（軽量版）では less を使う
     pager = "if command -v delta >/dev/null 2>&1; then delta; else less; fi"
+[init]
+    defaultBranch = main
+[push]
+    # 初めての push で -u を付けなくてよい
+    autoSetupRemote = true
+[fetch]
+    # リモートで消えたブランチの記録を消す
+    prune = true
+[pull]
+    # 意図しないマージコミットを作らない（枝分かれしていたら止まる）
+    ff = only
 [interactive]
     diffFilter = "if command -v delta >/dev/null 2>&1; then delta --color-only; else cat; fi"
 [delta]
