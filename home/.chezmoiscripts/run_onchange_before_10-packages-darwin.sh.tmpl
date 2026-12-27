@@ -11,12 +11,24 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# homebrew/autoupdate は domt4/autoupdate に移った。古い tap が残っていると brew update が失敗するので先に外す
+if brew tap | grep -x "homebrew/autoupdate" >/dev/null; then
+  brew untap homebrew/autoupdate
+fi
+
 # Install packages
 brew bundle check --file="$BREWFILE" >/dev/null || brew bundle --file="$BREWFILE"
 
 # Auto-upgrade Homebrew packages daily (launchd)
-brew tap homebrew/autoupdate
-if ! brew autoupdate status | grep -q "installed and running"; then
+# 公式の tap ではないので、autoupdate コマンドだけを信頼する（tap 全体は信頼しない）
+brew tap domt4/autoupdate
+brew trust --command domt4/autoupdate/autoupdate
+# 登録済みのジョブが古い tap のパスを指していたら作り直す
+AUTOUPDATE_JOB="$HOME/Library/Application Support/com.github.domt4.homebrew-autoupdate/brew_autoupdate"
+if grep -qi "Taps/homebrew/homebrew-autoupdate/notifier" "$AUTOUPDATE_JOB" 2>/dev/null; then
+  brew autoupdate delete
+fi
+if ! brew autoupdate status | grep "installed and running" >/dev/null; then
   brew autoupdate start 86400 --upgrade --cleanup
 fi
 
