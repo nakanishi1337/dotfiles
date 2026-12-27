@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # dotfiles のセットアップ（macOS、Ubuntu の開発用サーバー・WSL）。chezmoi を入れて、このリポジトリを適用する。
 # 何度実行してもよい。2 回目からは `chezmoi apply` だけでよい。
-# --edge: 軽量版（共有マシン向けの Ubuntu。パッケージは最小限で、Neovim の設定は配らない）
+# --edge: 軽量版（エッジコンピュータ用の Ubuntu。パッケージは最小限で、Neovim の設定は配らない）
 set -euo pipefail
 EDGE=false
 case "${1:-}" in

@@ -21,6 +21,7 @@
     navigate = true
     line-numbers = true
 [merge]
-    conflictstyle = zdiff3
+    # zdiff3 は Git 2.35 より前（Ubuntu 22.04 以前）でエラーになる
+    conflictstyle = diff3
 [diff]
     colorMoved = default

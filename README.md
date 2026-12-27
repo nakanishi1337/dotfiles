@@ -12,7 +12,7 @@ git clone https://github.com/nakanishi1337/dotfiles.git ~/mymy/dotfiles
 
 `install.sh` は chezmoi を導入し、`chezmoi init --apply` でパッケージの導入と設定の配置を行う。
 
-共有マシン向けの軽量版（Ubuntu。パッケージは tmux、lazygit、unzip、fzf、ripgrep、jq、btop、bat、fd のみ。Neovim の設定は配置しない）は、自分のユーザーで `--edge` を付けて実行する:
+エッジコンピュータ用の軽量版（Ubuntu。パッケージは tmux、lazygit、unzip、fzf、ripgrep、jq、btop、bat、fd のみ。Neovim の設定は配置しない）は、`--edge` を付けて実行する:
 
 ```sh
 ~/mymy/dotfiles/install.sh --edge

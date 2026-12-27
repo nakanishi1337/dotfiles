@@ -17,6 +17,6 @@ README.md
 {{ end }}
 
 {{ if eq (get . "edge" | toString) "true" }}
-# 軽量版（共有マシン向け）では使わないもの
+# 軽量版（エッジコンピュータ用）では使わないもの
 .config/nvim
 {{ end }}

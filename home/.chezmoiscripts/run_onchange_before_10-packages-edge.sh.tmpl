@@ -1,6 +1,6 @@
 {{ if and (eq .chezmoi.os "linux") (eq (get . "edge" | toString) "true") -}}
 #!/usr/bin/env bash
-# 軽量版（共有マシン向け）のパッケージ。このファイルが変わったときに chezmoi apply が実行する
+# 軽量版（エッジコンピュータ用）のパッケージ。このファイルが変わったときに chezmoi apply が実行する
 set -euo pipefail
 
 # Use sudo only when not already running as root
@@ -15,7 +15,12 @@ missing=()
 for p in "${APT_PKGS[@]}"; do dpkg -s "$p" >/dev/null 2>&1 || missing+=("$p"); done
 if [ ${#missing[@]} -gt 0 ]; then
   $SUDO apt update
-  $SUDO apt install -y "${missing[@]}"
+  # Skip packages this Ubuntu release doesn't have (e.g. btop on 20.04)
+  available=()
+  for p in "${missing[@]}"; do
+    if apt-cache show "$p" >/dev/null 2>&1; then available+=("$p"); else echo "skip: $p is not available in apt" >&2; fi
+  done
+  if [ ${#available[@]} -gt 0 ]; then $SUDO apt install -y "${available[@]}"; fi
 fi
 
 # bat and fd install as `batcat` and `fdfind` on Debian/Ubuntu; symlink them to the usual names
@@ -29,10 +34,15 @@ fi
 
 # lazygit
 if ! command -v lazygit >/dev/null 2>&1; then
+  case "$(uname -m)" in
+    x86_64) LAZYGIT_ARCH=x86_64 ;;
+    aarch64 | arm64) LAZYGIT_ARCH=arm64 ;; # Jetson, Raspberry Pi (64-bit)
+    *) echo "lazygit: unsupported CPU: $(uname -m)" >&2; exit 1 ;;
+  esac
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
   LAZYGIT_VERSION=$(curl -fsSL "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
-  curl -fsSLo "$tmp/lazygit.tar.gz" "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
+  curl -fsSLo "$tmp/lazygit.tar.gz" "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_${LAZYGIT_ARCH}.tar.gz"
   tar -C "$tmp" -xzf "$tmp/lazygit.tar.gz" lazygit
   $SUDO install "$tmp/lazygit" /usr/local/bin
 fi
