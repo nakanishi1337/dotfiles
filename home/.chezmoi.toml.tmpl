@@ -3,3 +3,8 @@
 sourceDir = {{ .chezmoi.workingTree | quote }}
 # 普通のファイルはシンボリックリンクで配る。リポジトリのファイルを直せばすぐ効く
 mode = "symlink"
+{{ if eq .chezmoi.os "linux" }}
+[data]
+# 軽量版（共有マシン向け）か。install.sh --edge で true になり、次からは今の値を引き継ぐ
+edge = {{ promptBoolOnce . "edge" "edge" false }}
+{{ end -}}

@@ -24,10 +24,10 @@ else
   PS1='\[\e[32m\][\u@\h] \[\e[34m\]\w\[\e[m\]\n\$ '
 fi
 
-# Aliases
-alias ls='eza'
-alias vim='nvim'
-alias cat='bat'
+# Aliases (only for tools that are installed; the edge setup has only bat)
+command -v eza >/dev/null 2>&1 && alias ls='eza'
+command -v nvim >/dev/null 2>&1 && alias vim='nvim'
+command -v bat >/dev/null 2>&1 && alias cat='bat'
 
 # fzf key bindings and fuzzy completion (Ctrl+R, Ctrl+T, Alt+C)
 # `fzf --bash` needs fzf >= 0.48; Ubuntu 24.04's apt fzf (0.44) lacks it,
@@ -41,7 +41,7 @@ else
 fi
 
 # zoxide: smarter cd (adds `z` command)
-eval "$(zoxide init bash)"
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
 
 # yazi: cd to the last visited directory on exit
 y() {

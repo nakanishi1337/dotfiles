@@ -2,9 +2,10 @@
     name = "nakanishi1337"
     email = nakanishi1337@gmail.com
 [core]
-    pager = delta
+    # delta がないマシン（軽量版）では less を使う
+    pager = "if command -v delta >/dev/null 2>&1; then delta; else less; fi"
 [interactive]
-    diffFilter = delta --color-only
+    diffFilter = "if command -v delta >/dev/null 2>&1; then delta --color-only; else cat; fi"
 [delta]
     navigate = true
     line-numbers = true

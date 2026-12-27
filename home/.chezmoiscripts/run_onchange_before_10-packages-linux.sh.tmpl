@@ -1,4 +1,4 @@
-{{ if eq .chezmoi.os "linux" -}}
+{{ if and (eq .chezmoi.os "linux") (ne (get . "edge" | toString) "true") -}}
 #!/usr/bin/env bash
 # Ubuntu（開発用のサーバー・WSL）のパッケージ。このファイルが変わったときに chezmoi apply が実行する
 set -euo pipefail

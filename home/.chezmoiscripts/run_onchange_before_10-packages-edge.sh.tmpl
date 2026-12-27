@@ -1,0 +1,40 @@
+{{ if and (eq .chezmoi.os "linux") (eq (get . "edge" | toString) "true") -}}
+#!/usr/bin/env bash
+# 軽量版（共有マシン向け）のパッケージ。このファイルが変わったときに chezmoi apply が実行する
+set -euo pipefail
+
+# Use sudo only when not already running as root
+SUDO=""
+if [ "$(id -u)" -ne 0 ]; then
+  SUDO="sudo"
+fi
+
+# apt packages (only when something is missing)
+APT_PKGS=(tmux unzip fzf ripgrep jq btop bat fd-find)
+missing=()
+for p in "${APT_PKGS[@]}"; do dpkg -s "$p" >/dev/null 2>&1 || missing+=("$p"); done
+if [ ${#missing[@]} -gt 0 ]; then
+  $SUDO apt update
+  $SUDO apt install -y "${missing[@]}"
+fi
+
+# bat and fd install as `batcat` and `fdfind` on Debian/Ubuntu; symlink them to the usual names
+mkdir -p "$HOME/.local/bin"
+if command -v batcat >/dev/null 2>&1 && ! command -v bat >/dev/null 2>&1; then
+  ln -sfn "$(command -v batcat)" "$HOME/.local/bin/bat"
+fi
+if command -v fdfind >/dev/null 2>&1 && ! command -v fd >/dev/null 2>&1; then
+  ln -sfn "$(command -v fdfind)" "$HOME/.local/bin/fd"
+fi
+
+# lazygit
+if ! command -v lazygit >/dev/null 2>&1; then
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  LAZYGIT_VERSION=$(curl -fsSL "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
+  curl -fsSLo "$tmp/lazygit.tar.gz" "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
+  tar -C "$tmp" -xzf "$tmp/lazygit.tar.gz" lazygit
+  $SUDO install "$tmp/lazygit" /usr/local/bin
+fi
+
+{{ end -}}
