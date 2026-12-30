@@ -1,6 +1,9 @@
 # Local binaries (GitHub Copilot CLI, etc.)
 export PATH="$HOME/.local/bin:$PATH"
 
+# opencode: enable the web search tool (Exa). It has no config-file option.
+export OPENCODE_ENABLE_EXA=1
+
 # Fix stale SSH_AUTH_SOCK: when reattaching to a long-lived shell (tmux,
 # reused sessions, etc.) the forwarded agent socket from a previous SSH
 # connection can go away while the env var still points at it. If the
